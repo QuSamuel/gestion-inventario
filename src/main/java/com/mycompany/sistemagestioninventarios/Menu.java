@@ -7,13 +7,16 @@ public class Menu {
         int opcion;
         do {
         System.out.println("=== MENU PRINCIPAL ===");
-        System.out.println("1. Ver Inventario");
-        System.out.println("2. Agregar Inventario");
-        System.out.println("3. Disminuir Inventario");
-        System.out.println("4. Ver Productos");
-        System.out.println("5. Agregar Productos");
-        System.out.println("6. Eliminar Producto");
-        System.out.println("7. Salir");
+        System.out.println("1. Listar Productos"); // cofran
+        System.out.println("2. Agregar Inventario"); // samu
+        System.out.println("3. Disminuir Inventario"); // santi
+        System.out.println("4. Actualizar inventario"); // santi
+        System.out.println("5. Agregar Productos"); // samu
+        System.out.println("6. Actualizar Productos"); // santi
+        System.out.println("7. Disminuir productos"); // santi
+        System.out.println("8. Eliminar Producto"); // cofran
+        System.out.println("9. Eliminar inventario"); // cofran
+        System.out.println("9. Salir");
         System.out.print("Seleccione una opcion: ");
         opcion = sc.nextInt();
 
@@ -49,6 +52,6 @@ public class Menu {
         
     }
     public static void salirMenu(){
-        
+        System.out.println("Chau");
     }
 }
