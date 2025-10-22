@@ -33,7 +33,7 @@ public class Menu {
         case 10: salirMenu(); break;
         default: System.out.println("Opcion invalida. Intente otra");
         }
-    } while (opcion != 7);
+    } while (opcion != 10);
     }
     
     public static void listarInventario(){
