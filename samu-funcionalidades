@@ -1,0 +1,35 @@
+[33mcommit 590e2a954bb73a4a5e97500e201d10bc25778a9f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msamu-funcionalidades[m[33m, [m[1;31morigin/santi-funcionalidades[m[33m, [m[1;31morigin/samu-funcionalidades[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m
+Author: QuSamuel <samuel.quiro8521@gmail.com>
+Date:   Tue Oct 21 21:32:05 2025 -0300
+
+    rollback a Java 17 para compatibilidad entre los miembros
+
+[33mcommit e0bb7867b830677f9d81e0cffcb47550ec71ceb8[m
+Author: QuSamuel <samuel.quiro8521@gmail.com>
+Date:   Tue Oct 21 21:19:27 2025 -0300
+
+    cambio en archivo pom para mayor compabitilidad con java 24
+
+[33mcommit dced289a3984bd349a93d1189f76acca74976696[m
+Author: QuSamuel <samuel.quiro8521@gmail.com>
+Date:   Mon Oct 20 15:07:30 2025 -0300
+
+    actualizacion menu
+
+[33mcommit 8201afb92f016d6e5d129c1d0d5fcf83c6687a63[m
+Author: QuSamuel <samuel.quiro8521@gmail.com>
+Date:   Mon Oct 20 15:00:44 2025 -0300
+
+    actualizacion menu
+
+[33mcommit 5e0bfee7ecb92ca20c4baed5b7b423774984bfd5[m
+Author: QuSamuel <samuel.quiro8521@gmail.com>
+Date:   Mon Oct 20 11:01:25 2025 -0300
+
+    clase Menu agregada
+
+[33mcommit 9ae572923ce336c455596ab8718a4806657da33c[m
+Author: QuSamuel <samuel.quiro8521@gmail.com>
+Date:   Thu Oct 16 10:29:48 2025 -0300
+
+    inicio de proyecto
