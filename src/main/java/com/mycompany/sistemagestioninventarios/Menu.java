@@ -1,4 +1,5 @@
 package com.mycompany.sistemagestioninventarios;
+import Funcionalidades.*;
 import java.util.Scanner;
 
 public class Menu {
@@ -39,6 +40,7 @@ public class Menu {
     public static void listarInventario(){
         
     }
+    // Samu
     public static void agregarInventario(){
         
     }
@@ -48,6 +50,7 @@ public class Menu {
     public static void actualizarInventario(){
         
     }
+    // Samu
     public static void agregarProducto(){
         
     }
