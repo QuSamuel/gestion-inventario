@@ -11,4 +11,17 @@ public class Inventario {
     public void agregarProducto(Producto producto){
         listadoProductos.add(producto);
     }
+    
+    public void mostrarProductos(){
+        if (listadoProductos.isEmpty()){
+            System.out.println("No existen elementos dentro del inventario");
+        } else {
+            for (Producto productos : listadoProductos){
+                System.out.println(productos.getIdProducto() + "-" + 
+                        productos.getNombreProducto() + "-" +
+                        productos.getCantidadProducto() + "-" +
+                        productos.getUnidadDeMedida());
+            }
+        }
+    }
 }
