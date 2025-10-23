@@ -86,6 +86,22 @@ public class Menu {
         }      
     }
     public static void eliminarInventario(){
+         Scanner sc = new Scanner(System.in);
+        int idinventario =sc.nextInt();
+        boolean eliminar= false;
+        for (int i = 0; i < inventario.size(); i++) {
+            if (inventario.get(i).getId() == idinventario) {
+                inventario.remove(i);
+                eliminar = true;
+                System.out.println("inventario eliminado correctamente.");
+                break;
+            }
+        }
+        if (!eliminar) {
+            System.out.println("No se encontró un inventario con ese ID de inventario ingresado.");
+        } 
+        
+        
         
     }
     public static void salirMenu(){
