@@ -1,7 +1,11 @@
 package com.mycompany.sistemagestioninventarios;
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 public class Menu {
+    static List<Producto> inventario = new ArrayList<>();
     public static void llamarMenu(){
         Scanner sc = new Scanner(System.in);
         int opcion;
@@ -37,7 +41,15 @@ public class Menu {
     }
     
     public static void listarInventario(){
-        
+        if(inventario.isEmpty()){
+        System.out.println("No hay productos en el inventario.");
+        }
+        else{
+            System.out.println("=== LISTA DE PRODUCTOS ===");
+            for(Producto p : inventario ){
+            System.out.println("ID: " + p.getId() + " | Nombre: " + p.getNombre() + " | Cantidad: " + p.getCantidad());
+            }
+        }
     }
     public static void agregarInventario(){
         
@@ -58,7 +70,20 @@ public class Menu {
         
     }
     public static void eliminarProducto(){
-        
+        Scanner sc = new Scanner(System.in);
+        int id =sc.nextInt();
+        boolean eliminar= false;
+        for (int i = 0; i < inventario.size(); i++) {
+            if (inventario.get(i).getId() == id) {
+                inventario.remove(i);
+                eliminar = true;
+                System.out.println("Producto eliminado correctamente.");
+                break;
+            }
+        }
+        if (!eliminar) {
+            System.out.println("No se encontró un producto con ese ID.");
+        }      
     }
     public static void eliminarInventario(){
         
@@ -66,4 +91,30 @@ public class Menu {
     public static void salirMenu(){
         System.out.println("Chau");
     }
+
+
+static class Producto {
+        private int id;
+        private String nombre;
+        private int cantidad;
+
+        public Producto(int id, String nombre, int cantidad) {
+            this.id = id;
+            this.nombre = nombre;
+            this.cantidad = cantidad;
+        }
+
+        public int getId() {
+            return id;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+
+        public int getCantidad() {
+            return cantidad;
+        }
+    }
+
 }
