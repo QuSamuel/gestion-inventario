@@ -12,6 +12,24 @@ public class Producto {
         setCantidadProducto(cantidadProducto);
         this.unidadDeMedida = unidadDeMedida;
     }
+    
+    public Producto() {
+        
+    }
+    
+    public void setIdProducto(String idProducto) {
+        this.idProducto = idProducto;
+    }
+
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
+    }
+
+    public void setUnidadDeMedida(Unidades unidadDeMedida) {
+        this.unidadDeMedida = unidadDeMedida;
+    }
+    
+    
     public void setCantidadProducto(String cantidadProducto){
         if (esEntero(cantidadProducto)){
             this.cantidadProducto = cantidadProducto;
@@ -19,17 +37,18 @@ public class Producto {
             throw new IllegalArgumentException("Valor no entero detectado");
         }
     }
+    
     private boolean esEntero(String cantidad){
         try {
-            Double.parseDouble(cantidad);
+            Integer.parseInt(cantidad);
             return true;
         }catch (NumberFormatException e){
             return false;
         }
     }
     
-    public double getCantidadProductoComoEntero(){
-        return Double.parseDouble(cantidadProducto);
+    public int getCantidadProductoComoEntero(){
+        return Integer.parseInt(cantidadProducto);
     }
     
     public void imprimirTodo(){

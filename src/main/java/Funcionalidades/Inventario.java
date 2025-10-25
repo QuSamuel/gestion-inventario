@@ -3,17 +3,13 @@ import Interfaces.IGestionInventario;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Inventario implements IGestionInventario {
+public class Inventario{
     private List<Producto> listadoProductos;
     
     public Inventario(){
         this.listadoProductos = new ArrayList<>();
     }
-    @Override
-    public void agregarProducto(Producto producto){
-        
-    }
-    @Override
+    
     public void agregarInventario(Inventario inventario){
         
     }
