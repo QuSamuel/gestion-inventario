@@ -68,8 +68,6 @@ public class Menu {
         prod.setCantidadProducto(sc.nextLine());
         
         System.out.println("Ingrese la medida que utiliza el producto");
-        System.out.println("1-GRAMOS 2-KILOGRAMOS 3-MILIGRAMOS 4-LITRO 5-MILILITRO "
-                + "6-UNIDAD 7-UNIDADES 8-METROS 9-METROCUADRADO 10-METROCUBICO 11-CENTIMETROS 12-MILIMETROS");
         for (int i = 0; i < unidades.length; i++){
             System.out.println(i+1 + " - " + unidades[i]);
         }
