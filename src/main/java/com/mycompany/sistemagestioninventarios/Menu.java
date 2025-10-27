@@ -53,20 +53,25 @@ public class Menu {
     }
     // Samu
     public static void agregarProducto(){
+        crearProducto();
+    }
+    
+    public static void crearProducto(){
+        Inventario listadoGeneral = new Inventario();
         Scanner sc = new Scanner(System.in);
         Unidades[] unidades = Unidades.values();
-        Producto prod = new Producto();
+//        Producto prod = new Producto();
         
         System.out.println("Creando producto");
         System.out.println("Ingrese ID del producto:");
-        prod.setIdProducto(sc.nextLine());
-        
+//        prod.setIdProducto(sc.nextLine());
+        String idProducto = sc.nextLine();
         System.out.println("Ingrese nombre del producto: ");
-        prod.setNombreProducto(sc.nextLine());
-        
+//        prod.setNombreProducto(sc.nextLine());
+        String nombreProducto = sc.nextLine();
         System.out.println("Ingrese cantidad del producto:");
-        prod.setCantidadProducto(sc.nextLine());
-        
+//        prod.setCantidadProducto(sc.nextLine());
+        String cantidadProducto = sc.nextLine();
         System.out.println("Ingrese la medida que utiliza el producto");
         for (int i = 0; i < unidades.length; i++){
             System.out.println(i+1 + " - " + unidades[i]);
@@ -80,10 +85,15 @@ public class Menu {
                 System.out.println("Opcion fuera de rango. Pruebe nuevamente.");
             }
         }
-        prod.setUnidadDeMedida(unidades[eleccionMedida-1]);
+//        prod.setUnidadDeMedida(unidades[eleccionMedida-1]);
+        Unidades selUnidad = unidades[eleccionMedida-1];
         System.out.println("Producto creado");
+        Producto prod = new Producto(idProducto, nombreProducto, cantidadProducto, selUnidad);
+        listadoGeneral.setListadoProductos(prod);
+        
         prod.imprimirTodo();
     }
+    
     public static void actualizarProducto(){
         
     }

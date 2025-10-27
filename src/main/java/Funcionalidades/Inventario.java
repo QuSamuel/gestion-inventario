@@ -16,4 +16,9 @@ public class Inventario{
     public List<Producto> getListadoProductos(){
         return listadoProductos;
     }
+
+    public void setListadoProductos(Producto producto) {
+        this.listadoProductos.add(producto);
+    }
+    
 }

@@ -13,10 +13,6 @@ public class Producto {
         this.unidadDeMedida = unidadDeMedida;
     }
     
-    public Producto() {
-        
-    }
-    
     public void setIdProducto(String idProducto) {
         this.idProducto = idProducto;
     }
