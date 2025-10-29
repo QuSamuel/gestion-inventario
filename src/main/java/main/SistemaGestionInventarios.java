@@ -1,4 +1,5 @@
-package com.mycompany.sistemagestioninventarios;
+package main;
+import Funcionalidades.Menu;
 import Funcionalidades.*;
 public class SistemaGestionInventarios {
 

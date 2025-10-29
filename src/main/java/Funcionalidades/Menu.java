@@ -1,4 +1,4 @@
-package com.mycompany.sistemagestioninventarios;
+package Funcionalidades;
 import Funcionalidades.*;
 import java.util.HashSet;
 import java.util.Scanner;
@@ -23,7 +23,7 @@ public class Menu {
         opcion = sc.nextInt();
 
         switch (opcion){
-        case 1: listarInventario(); break;
+        case 1: listarProducto(); break;
         case 2: agregarInventario(); break;
         case 3: disminuirInventario(); break;
         case 4: actualizarInventario(); break;
@@ -38,13 +38,18 @@ public class Menu {
     } while (opcion != 10);
     }
     
-    public static void listarInventario(){
+    public static void listarProducto(){
         
     }
     // Samu
     public static void agregarInventario(){
+        crearInventario();
+    }
+    
+    public static void crearInventario(){
         
     }
+    
     public static void disminuirInventario(){
         
     }
@@ -60,17 +65,13 @@ public class Menu {
         Inventario listadoGeneral = new Inventario();
         Scanner sc = new Scanner(System.in);
         Unidades[] unidades = Unidades.values();
-//        Producto prod = new Producto();
         
         System.out.println("Creando producto");
         System.out.println("Ingrese ID del producto:");
-//        prod.setIdProducto(sc.nextLine());
         String idProducto = sc.nextLine();
         System.out.println("Ingrese nombre del producto: ");
-//        prod.setNombreProducto(sc.nextLine());
         String nombreProducto = sc.nextLine();
         System.out.println("Ingrese cantidad del producto:");
-//        prod.setCantidadProducto(sc.nextLine());
         String cantidadProducto = sc.nextLine();
         System.out.println("Ingrese la medida que utiliza el producto");
         for (int i = 0; i < unidades.length; i++){
@@ -85,7 +86,6 @@ public class Menu {
                 System.out.println("Opcion fuera de rango. Pruebe nuevamente.");
             }
         }
-//        prod.setUnidadDeMedida(unidades[eleccionMedida-1]);
         Unidades selUnidad = unidades[eleccionMedida-1];
         System.out.println("Producto creado");
         Producto prod = new Producto(idProducto, nombreProducto, cantidadProducto, selUnidad);

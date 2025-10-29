@@ -5,12 +5,14 @@ public class Producto {
     private String nombreProducto;
     private String cantidadProducto;
     private Unidades unidadDeMedida;
+    private String catProducto;
     
     public Producto(String idProducto, String nombreProducto, String cantidadProducto, Unidades unidadDeMedida){
         this.idProducto = idProducto;
         this.nombreProducto = nombreProducto;
         setCantidadProducto(cantidadProducto);
         this.unidadDeMedida = unidadDeMedida;
+        this.catProducto = "sin categoria";
     }
     
     public void setIdProducto(String idProducto) {
