@@ -1,9 +1,12 @@
 package Funcionalidades;
 import Funcionalidades.*;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Scanner;
 
 public class Menu {
+    private static Inventario inventarioGlobal = new Inventario();
+    
     public static void llamarMenu(){
         Scanner sc = new Scanner(System.in);
         int opcion;
@@ -21,7 +24,7 @@ public class Menu {
         System.out.println("10. Salir");
         System.out.print("Seleccione una opcion: ");
         opcion = sc.nextInt();
-
+        
         switch (opcion){
         case 1: listarProducto(); break;
         case 2: agregarInventario(); break;
@@ -47,7 +50,11 @@ public class Menu {
     }
     
     public static void crearInventario(){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Ingrese el nombre para el nuevo inventario");
+        String nombreInventario = sc.nextLine().trim();
         
+        inventarioGlobal.crearInventario(nombreInventario);
     }
     
     public static void disminuirInventario(){
@@ -62,7 +69,6 @@ public class Menu {
     }
     
     public static void crearProducto(){
-        Inventario listadoGeneral = new Inventario();
         Scanner sc = new Scanner(System.in);
         Unidades[] unidades = Unidades.values();
         
@@ -89,9 +95,8 @@ public class Menu {
         Unidades selUnidad = unidades[eleccionMedida-1];
         System.out.println("Producto creado");
         Producto prod = new Producto(idProducto, nombreProducto, cantidadProducto, selUnidad);
-        listadoGeneral.setListadoProductos(prod);
+        inventarioGlobal.setListadoProductos(prod);
         
-        prod.imprimirTodo();
     }
     
     public static void actualizarProducto(){

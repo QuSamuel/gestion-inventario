@@ -35,6 +35,10 @@ public class Producto {
             throw new IllegalArgumentException("Valor no entero detectado");
         }
     }
+
+    public void setCatProducto(String catProducto) {
+        this.catProducto = catProducto;
+    }
     
     private boolean esEntero(String cantidad){
         try {
@@ -69,4 +73,10 @@ public class Producto {
     public Unidades getUnidadDeMedida() {
         return unidadDeMedida;
     }
+
+    public String getCatProducto() {
+        return catProducto;
+    }
+    
+    
 }
