@@ -192,7 +192,7 @@ public class Menu {
             }
 
         } else {
-            System.err.println("❌ Producto con ID " + idABuscar + " no encontrado.");
+            System.err.println("Producto con ID " + idABuscar + " no encontrado.");
         }
     }
 
