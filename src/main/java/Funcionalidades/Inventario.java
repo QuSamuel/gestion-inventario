@@ -66,7 +66,7 @@ public class Inventario {
                 return false;
             }
         }
-        System.err.println("❌ Error: Producto con ID " + idProducto + " no encontrado.");
+        System.err.println("Error: Producto con ID " + idProducto + " no encontrado.");
         return false;
     }
 }
