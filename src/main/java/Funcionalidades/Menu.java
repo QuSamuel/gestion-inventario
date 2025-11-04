@@ -3,6 +3,7 @@ package Funcionalidades;
 import Funcionalidades.*;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Scanner;
 
 public class Menu {
@@ -65,7 +66,26 @@ public class Menu {
     }
 
     public static void listarProducto() {
-
+        System.out.println("=== LISTA DE PRODUCTOS ===");
+        // Si el inventario está vacío
+        if (inventarioGlobal.getListadoProductos().isEmpty()) {
+            System.out.println("No hay productos registrados en el inventario.");
+            return;
+        }
+        // Encabezado de la tabla
+        System.out.printf("%-10s %-20s %-10s %-15s %-15s%n",
+                "ID", "Nombre", "Cantidad", "Unidad", "Categoria");
+        System.out.println("---------------------------------------------------------------");
+        // Mostrar cada producto
+        for (Producto prod : inventarioGlobal.getListadoProductos()) {
+            System.out.printf("%-10s %-20s %-10s %-15s %-15s%n",
+                    prod.getIdProducto(),
+                    prod.getNombreProducto(),
+                    prod.getCantidadProducto(),
+                    prod.getUnidadDeMedida(),
+                    prod.getCatProducto());
+        }
+        System.out.println("---------------------------------------------------------------");
     }
 
     // Samu
@@ -233,11 +253,79 @@ public class Menu {
     }
 
     public static void eliminarProducto() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("=== ELIMINAR PRODUCTO ===");
+        // Si el inventario está vacío
+        if (inventarioGlobal.getListadoProductos().isEmpty()) {
+            System.out.println("No hay productos para eliminar.");
+            return;
+        }
+        // Mostrar todos los productos antes de eliminar
+        listarProducto();
+        System.out.print("Ingrese el ID del producto que desea eliminar: ");
+        String idEliminar = sc.nextLine().trim();
+        boolean encontrado = false;
+        List<Producto> productos = inventarioGlobal.getListadoProductos();
+        // Buscar producto por ID
+        for (int i = 0; i < productos.size(); i++) {
+            Producto prod = productos.get(i);
+            if (prod.getIdProducto().equalsIgnoreCase(idEliminar)) {
+                System.out.println("Se encontro el producto:");
+                System.out.printf("→ %s (%s %s %s)%n",
+                        prod.getNombreProducto(),
+                        prod.getCantidadProducto(),
+                        prod.getUnidadDeMedida(),
+                        prod.getCatProducto());
 
+                System.out.print("¿Seguro que desea eliminarlo? (S/N): ");
+                String confirm = sc.nextLine().trim();
+
+                if (confirm.equalsIgnoreCase("S")) {
+                    productos.remove(i);
+                    System.out.println("Producto eliminado correctamente.");
+                } else {
+                    System.out.println("Operacion cancelada.");
+                }
+                encontrado = true;
+                break;
+            }
+        }
+        if (!encontrado) {
+            System.out.println("No se encontro ningun producto con ese ID.");
+        }
     }
 
     public static void eliminarInventario() {
+        Scanner sc = new Scanner(System.in);
 
+        System.out.println("=== ELIMINAR INVENTARIO ===");
+        // Si no hay categorías
+        if (inventarioGlobal.getCategorias().isEmpty()) {
+            System.out.println("No existen inventarios para eliminar.");
+            return;
+        }
+        // Mostrar todas las categorías existentes
+        System.out.println("Inventarios disponibles:");
+        for (String nombreInv : inventarioGlobal.getCategorias().keySet()) {
+            System.out.println(" - " + nombreInv);
+        }
+        System.out.print("Ingrese el nombre del inventario que desea eliminar: ");
+        String nombreEliminar = sc.nextLine().trim().toUpperCase();
+        // Verificar si existe
+        if (!inventarioGlobal.getCategorias().containsKey(nombreEliminar)) {
+            System.out.println("No se encontro ningun inventario con ese nombre.");
+            return;
+        }
+        // Confirmar eliminación
+        System.out.print("¿Esta seguro que desea eliminar '" + nombreEliminar + "'? (S/N): ");
+        String confirm = sc.nextLine().trim();
+
+        if (confirm.equalsIgnoreCase("S")) {
+            inventarioGlobal.getCategorias().remove(nombreEliminar);
+            System.out.println("Inventario '" + nombreEliminar + "' eliminado correctamente.");
+        } else {
+            System.out.println("Operacion cancelada.");
+        }
     }
 
     public static void salirMenu() {
