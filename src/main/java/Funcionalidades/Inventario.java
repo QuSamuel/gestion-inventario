@@ -69,4 +69,30 @@ public class Inventario {
         System.err.println("Error: Producto con ID " + idProducto + " no encontrado.");
         return false;
     }
+    public boolean clasificarProducto(String idProducto, String nombreCategoria) {
+        String categoriaNormalizada = nombreCategoria.toUpperCase();
+        Producto producto = buscarProductoPorId(idProducto);
+
+        if (producto == null) {
+            System.out.println("Producto con ID " + idProducto + " no encontrado.");
+            return false;
+        }
+
+        if (categorias.containsKey(categoriaNormalizada)) {
+            String catAnterior = producto.getCatProducto().toUpperCase();
+            if (categorias.containsKey(catAnterior) && !catAnterior.equals(categoriaNormalizada)) {
+                categorias.get(catAnterior).remove(producto);
+            }
+
+            producto.setCatProducto(nombreCategoria);
+
+            categorias.get(categoriaNormalizada).add(producto);
+
+            System.out.println("Producto '" + producto.getNombreProducto() + "' clasificado como '" + nombreCategoria + "'.");
+            return true;
+        } else {
+            System.out.println("Categoría (Inventario) '" + nombreCategoria + "' no existe. Por favor, créela primero.");
+            return false;
+        }
+    }
 }

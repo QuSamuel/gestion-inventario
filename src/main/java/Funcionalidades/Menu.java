@@ -106,7 +106,41 @@ public class Menu {
     }
 
     public static void actualizarInventario() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("=== ACTUALIZAR INVENTARIO (CLASIFICAR PRODUCTO)===");
 
+        // Verificaciones iniciales
+        if (inventarioGlobal.getListadoProductos().isEmpty()) {
+            System.out.println("No hay productos para clasificar. Use la Opción 5 para agregar.");
+            return;
+        }
+
+        if (inventarioGlobal.getCategorias().isEmpty()) {
+            System.out.println("No hay categorías disponibles. Use la Opción 2 para crear un Inventario.");
+            return;
+        }
+
+        System.out.println("\nCategorías disponibles:");
+        for (String nombreInv : inventarioGlobal.getCategorias().keySet()) {
+            System.out.println(" - " + nombreInv);
+        }
+
+        System.out.print("\nIngrese el ID del producto a CLASIFICAR: ");
+        String idProducto = sc.nextLine().trim();
+
+        Producto producto = inventarioGlobal.buscarProductoPorId(idProducto);
+
+        if (producto != null) {
+            System.out.println("Producto actual: **" + producto.getNombreProducto() + "** | Clasificación actual: " + producto.getCatProducto());
+
+            System.out.print("Ingrese el nombre de la Categoría (Inventario) a asignar: ");
+            String nombreCategoria = sc.nextLine().trim();
+
+            inventarioGlobal.clasificarProducto(idProducto, nombreCategoria);
+
+        } else {
+            System.out.println("Producto con ID " + idProducto + " no encontrado.");
+        }
     }
 
     // Samu
