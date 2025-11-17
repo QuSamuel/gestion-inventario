@@ -67,7 +67,6 @@ public class Menu {
 
     public static void listarProducto() {
         System.out.println("=== LISTA DE PRODUCTOS ===");
-        // Si el inventario está vacío
         if (inventarioGlobal.getListadoProductos().isEmpty()) {
             System.out.println("No hay productos registrados en el inventario.");
             return;
@@ -76,7 +75,6 @@ public class Menu {
         System.out.printf("%-10s %-20s %-10s %-15s %-15s%n",
                 "ID", "Nombre", "Cantidad", "Unidad", "Categoria");
         System.out.println("---------------------------------------------------------------");
-        // Mostrar cada producto
         for (Producto prod : inventarioGlobal.getListadoProductos()) {
             System.out.printf("%-10s %-20s %-10s %-15s %-15s%n",
                     prod.getIdProducto(),
@@ -88,7 +86,6 @@ public class Menu {
         System.out.println("---------------------------------------------------------------");
     }
 
-    // Samu
     public static void agregarInventario() {
         crearInventario();
     }
@@ -102,14 +99,60 @@ public class Menu {
     }
 
     public static void disminuirInventario() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("===DISMINUIR INVENTARIO (DESCLASIFICAR / ELIMINAR CATEGORÍA)===");
 
+        if (inventarioGlobal.getCategorias().isEmpty()) {
+            System.out.println("No hay inventarios/categorías para gestionar.");
+            return;
+        }
+
+        System.out.println("\nInventarios/Categorías disponibles:");
+        for (String nombreInv : inventarioGlobal.getCategorias().keySet()) {
+            System.out.println(" - " + nombreInv + " (" + inventarioGlobal.getCategorias().get(nombreInv).size() + " productos)");
+        }
+
+        System.out.println("\n¿Qué acción desea realizar?");
+        System.out.println("1. Desclasificar un Producto (mover a 'sin categoria').");
+        System.out.println("2. Eliminar una Categoría/Inventario (y desclasificar sus productos).");
+        System.out.print("Opción: ");
+
+        try {
+            String opcionStr = sc.nextLine().trim();
+            int opcion = Integer.parseInt(opcionStr);
+
+            switch (opcion) {
+                case 1:
+                    System.out.print("Ingrese el ID del producto a DESCLASIFICAR: ");
+                    String idDesclasificar = sc.nextLine().trim();
+                    inventarioGlobal.desclasificarProducto(idDesclasificar);
+                    break;
+                case 2:
+                    System.out.print("Ingrese el nombre de la CATEGORÍA (Inventario) a ELIMINAR: ");
+                    String nombreEliminar = sc.nextLine().trim();
+                    System.out.print("¿Está seguro de eliminar el inventario '" + nombreEliminar + "'? Los productos se DESCLASIFICARÁN (S/N): ");
+                    String confirm = sc.nextLine().trim();
+
+                    if (confirm.equalsIgnoreCase("S")) {
+                        if (!inventarioGlobal.eliminarYDesclasificarInventario(nombreEliminar)) {
+                            System.out.println("Error: La categoría '" + nombreEliminar + "' no se encontró.");
+                        }
+                    } else {
+                        System.out.println("Operación cancelada.");
+                    }
+                    break;
+                default:
+                    System.out.println("Opción inválida.");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Entrada inválida. Por favor, ingrese un número entero.");
+        }
     }
 
     public static void actualizarInventario() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("=== ACTUALIZAR INVENTARIO (CLASIFICAR PRODUCTO)===");
+        System.out.println("===ACTUALIZAR INVENTARIO (CLASIFICAR PRODUCTO)===");
 
-        // Verificaciones iniciales
         if (inventarioGlobal.getListadoProductos().isEmpty()) {
             System.out.println("No hay productos para clasificar. Use la Opción 5 para agregar.");
             return;
@@ -143,7 +186,6 @@ public class Menu {
         }
     }
 
-    // Samu
     public static void agregarProducto() {
         crearProducto();
     }

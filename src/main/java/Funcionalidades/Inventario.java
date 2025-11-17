@@ -69,6 +69,7 @@ public class Inventario {
         System.err.println("Error: Producto con ID " + idProducto + " no encontrado.");
         return false;
     }
+
     public boolean clasificarProducto(String idProducto, String nombreCategoria) {
         String categoriaNormalizada = nombreCategoria.toUpperCase();
         Producto producto = buscarProductoPorId(idProducto);
@@ -94,5 +95,47 @@ public class Inventario {
             System.out.println("Categoría (Inventario) '" + nombreCategoria + "' no existe. Por favor, créela primero.");
             return false;
         }
+    }
+
+    public boolean desclasificarProducto(String idProducto) {
+        Producto producto = buscarProductoPorId(idProducto);
+
+        if (producto == null) {
+            System.out.println("Producto con ID " + idProducto + " no encontrado.");
+            return false;
+        }
+
+        String catActual = producto.getCatProducto().toUpperCase();
+
+        if (catActual.equals("SIN CATEGORIA") || catActual.isEmpty()) {
+            System.out.println("El producto ya está sin clasificar.");
+            return true;
+        }
+
+        if (categorias.containsKey(catActual)) {
+            categorias.get(catActual).remove(producto);
+        }
+
+        producto.setCatProducto("sin categoria");
+
+        System.out.println("Producto '" + producto.getNombreProducto() + "' ha sido desclasificado y movido al inventario general.");
+        return true;
+    }
+
+    public boolean eliminarYDesclasificarInventario(String nombreCategoria) {
+        String categoriaNormalizada = nombreCategoria.toUpperCase();
+
+        if (!categorias.containsKey(categoriaNormalizada)) {
+            return false;
+        }
+        List<Producto> productosADesclasificar = categorias.get(categoriaNormalizada);
+        for (Producto producto : productosADesclasificar) {
+            producto.setCatProducto("sin categoria");
+        }
+
+        categorias.remove(categoriaNormalizada);
+
+        System.out.println("Inventario '" + nombreCategoria + "' eliminado. Se desclasificaron " + productosADesclasificar.size() + " productos.");
+        return true;
     }
 }
