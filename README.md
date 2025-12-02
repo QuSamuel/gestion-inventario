@@ -13,12 +13,40 @@ Este proyecto es un **Sistema de Gestión de Inventarios** diseñado para permit
 | **Control de Versiones** | **Git / GitHub** | Utilizado para la colaboración y el control de cambios. |
 
 
-## Objetivo General
+## Características y Funcionalidades Principales
 
-Desarrollar un sistema de gestión de inventarios que permita al usuario administrar productos de forma eficiente. El sistema debe permitir realizar las operaciones básicas de un CRUD (ABML en español): **Alta, Baja, Modificación y Listado** de productos.
+El sistema ofrece un menú operativo con las siguientes funcionalidades, divididas en gestión de **Productos** y gestión de **Inventario (Stock)**:
 
+### 1. Gestión de Productos (CRUD/ABML)
 
-## 👨‍💻 Colaboradores
+Estas operaciones manejan la información fundamental del producto (nombre, descripción, precio, etc.).
+
+| Opción | Función | Descripción |
+| :---: | :--- | :--- |
+| **5** | `agregarProducto()` | **Alta (C):** Registra un nuevo tipo de producto en el sistema. |
+| **6** | `actualizarProducto()` | **Modificación (U):** Modifica los detalles de un producto existente. |
+| **7** | `disminuirProducto()` | **Disminución (D/Ajuste):** Posiblemente ajusta o marca el producto para baja/descontinuación. |
+| **8** | `eliminarProducto()` | **Baja (D):** Elimina permanentemente un tipo de producto del sistema. |
+| **1** | `listarProducto()` | **Listado (R):** Muestra todos los productos registrados o permite la búsqueda. |
+
+### 2. Gestión de Inventario (Stock/Cantidad)
+
+Estas operaciones se centran en el manejo de las unidades físicas o *stock* del producto.
+
+| Opción | Función | Descripción |
+| :---: | :--- | :--- |
+| **2** | `agregarInventario()` | Aumenta las unidades de un producto en el stock (ej. entrada por compra/producción). |
+| **3** | `disminuirInventario()` | Reduce las unidades de un producto en el stock (ej. salida por venta/uso). |
+| **4** | `actualizarInventario()` | Ajusta directamente la cantidad de unidades en stock. |
+| **9** | `eliminarInventario()` | Posiblemente reinicia o elimina el registro de stock de un producto. |
+
+### 3. Otras Opciones
+
+| Opción | Función | Descripción |
+| :---: | :--- | :--- |
+| **10** | `salirMenu()` | Cierra la aplicación o el menú actual. |
+
+## Colaboradores
 
 Este proyecto fue desarrollado por el siguiente equipo de **3 integrantes**:
 
@@ -28,4 +56,3 @@ Este proyecto fue desarrollado por el siguiente equipo de **3 integrantes**:
 | Franco Garrido | `Cofran24` | https://github.com/Cofran24 |
 | Santi | `DevSantiagoO` | https://github.com/DevSantiagoO |
 
----
