@@ -22,11 +22,10 @@ Desarrollar un sistema de gestión de inventarios que permita al usuario adminis
 
 Este proyecto fue desarrollado por el siguiente equipo de **3 integrantes**:
 
-| Nombre | Usuario de GitHub (si aplica) |
-| :--- | :--- |
-| QuSamuel | `QuSamuel` |
-| Franco Garrido | `Cofran24` |
-| Santi | `DevSantiagoO` |
-
+| Nombre | Usuario de GitHub (si aplica) | Enlace al perfil |
+| :--- | :--- | :--- |
+| QuSamuel | `QuSamuel` | https://github.com/QuSamuel |
+| Franco Garrido | `Cofran24` | https://github.com/Cofran24 |
+| Santi | `DevSantiagoO` | https://github.com/DevSantiagoO |
 
 ---
