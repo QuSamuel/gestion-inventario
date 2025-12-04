@@ -1,6 +1,6 @@
-# Documentación de la Base de Datos: Gestión de Inventario
+# Documentación del planteo.
 
-## 🎯 Objetivo del Modelo
+## Objetivo del Modelo
 
 Este Diagrama Entidad-Relación (DER) define la estructura fundamental de la base de datos para la aplicación de Gestión de Inventario. El modelo está diseñado para garantizar la **integridad de los datos** mediante la **normalización**, asegurando que la clasificación de productos sea coherente y fácil de mantener.
 
